@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Plantastik | Cultivating community, one leaf at a time.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Be_Vietnam_Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-fixed-variant": "#763400",
+                "error": "#ba1a1a",
+                "surface-bright": "#fbfbe2",
+                "on-surface-variant": "#42493e",
+                "on-background": "#1b1d0e",
+                "on-error-container": "#93000a",
+                "surface-container-low": "#f5f5dc",
+                "on-error": "#ffffff",
+                "on-tertiary-container": "#ffb184",
+                "on-secondary-container": "#357200",
+                "surface-container": "#efefd7",
+                "surface-variant": "#e4e4cc",
+                "surface-tint": "#3b6934",
+                "background": "#fbfbe2",
+                "primary-fixed": "#bcf0ae",
+                "primary": "#154212",
+                "on-primary-container": "#9dd090",
+                "on-primary-fixed": "#002201",
+                "surface-dim": "#dbdcc3",
+                "tertiary-container": "#843b00",
+                "surface": "#fbfbe2",
+                "primary-container": "#2d5a27",
+                "on-secondary-fixed": "#0b2000",
+                "secondary-container": "#aef67b",
+                "outline-variant": "#c2c9bb",
+                "inverse-on-surface": "#f2f2d9",
+                "secondary": "#326b00",
+                "on-primary": "#ffffff",
+                "surface-container-highest": "#e4e4cc",
+                "error-container": "#ffdad6",
+                "on-tertiary-fixed": "#321200",
+                "on-secondary-fixed-variant": "#245100",
+                "outline": "#72796e",
+                "primary-fixed-dim": "#a1d494",
+                "on-primary-fixed-variant": "#23501e",
+                "tertiary-fixed": "#ffdbc9",
+                "tertiary-fixed-dim": "#ffb68d",
+                "on-tertiary": "#ffffff",
+                "secondary-fixed": "#aef67b",
+                "tertiary": "#612900",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary": "#ffffff",
+                "surface-container-high": "#eaead1",
+                "inverse-surface": "#303221",
+                "secondary-fixed-dim": "#93d962",
+                "on-surface": "#1b1d0e",
+                "inverse-primary": "#a1d494"
+            },
+            "borderRadius": {
+                "DEFAULT": "1rem",
+                "lg": "2rem",
+                "xl": "3rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Noto Serif"],
+                "body": ["Be_Vietnam_Pro"],
+                "label": ["Be_Vietnam_Pro"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #fbfbe2; color: #1b1d0e; }
+        h1, h2, h3 { font-family: 'Noto Serif', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .organic-gradient { background: radial-gradient(circle at top left, #154212, #2d5a27); }
+        .sdg-card:hover {
+        transform: translateY(-5px);
+        }
+
+        /* Cursor trail particles */
+        .trail-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            will-change: transform, opacity;
+            animation: trailFade 0.8s ease-out forwards;
+        }
+        @keyframes trailFade {
+            0%   { opacity: 0.75; transform: translate(-50%, -50%) scale(1) rotate(var(--rot)); }
+            100% { opacity: 0;    transform: translate(-50%, calc(-50% - 18px)) scale(0.4) rotate(calc(var(--rot) + 30deg)); }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+
+<!-- Cursor trail canvas -->
+<canvas id="trail-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;"></canvas>
+
+<!-- TopAppBar Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-[#fbfbe2]/80 backdrop-blur-xl shadow-[0px_20px_40px_rgba(27,29,14,0.06)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-bold tracking-tight text-[#154212]">Plantastik</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#1b1d0e]/70 hover:text-[#154212] transition-colors duration-300 font-medium" href="#how-it-works">How it Works</a>
+<a class="text-[#1b1d0e]/70 hover:text-[#154212] transition-colors duration-300 font-medium" href="#about-us">About Us</a>
+<a class="text-[#1b1d0e]/70 hover:text-[#154212] transition-colors duration-300 font-medium" href="#impact">Community Impact</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-semibold scale-95 active:scale-90 transition-transform hover:shadow-lg organic-gradient" onclick="window.location.href='register.html'">
+                Join the Garden 
+            </button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 px-6 overflow-hidden">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="z-10">
+<h1 class="text-5xl md:text-7xl font-bold leading-[1.1] mb-6 text-on-surface">
+                        Give your plants a <span class="text-primary italic">home away</span> from home.
+                    </h1>
+<p class="text-lg md:text-xl text-on-surface-variant mb-8 max-w-xl leading-relaxed">
+                        Join the community of plant lovers making the world greener, one plant-sitting session at a time.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold text-lg hover:shadow-xl transition-all scale-100 active:scale-95" onclick="window.location.href='register.html'">
+                            Get Started
+                        </button>
+<button 
+  class="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-full font-bold text-lg hover:bg-opacity-80 transition-all"
+  onclick="window.location.href='sitterpage.html'">
+  Find a Sitter
+</button>
+</div>
+
+</div>
+<div class="relative">
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-primary-container/20 rounded-full blur-3xl"></div>
+<div class="relative rounded-xl overflow-hidden aspect-[4/5] shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-700">
+<img alt="A thriving indoor garden" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6C44yyTPoubErQwCR5tu_Gj2m47Z2ZUSPT-9IM5aMWEvcauQTFtP0lco4XFHZKPEDRoSCQqpvmHiqwW6IFWbcoo1APtTJnM45qgl-dp96edkTCRDeXXP46QBdcGWpw8SBtRfMhdKENbCPcLnEcumlAUsK_V6WCyoDflmxCC3uPI2-l8uOnPY8FJas209-cqTZIi4IpJMwPW0GBEkwccKYFUr5lNozUZvy13dno9MlTdBEVAPmnHqP30vryx0o4KGYiMVkpPLWyjEN"/>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section: Bento Grid -->
+<section class="py-24 bg-surface-container-low px-6" id="how-it-works">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16 text-center max-w-2xl mx-auto">
+<span class="text-tertiary font-bold tracking-widest uppercase text-sm mb-4 block">The Process</span>
+<h2 class="text-4xl md:text-5xl font-bold text-primary">How our ecosystem grows</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface p-10 rounded-lg shadow-[0px_20px_40px_rgba(27,29,14,0.04)] hover:transform hover:-translate-y-2 transition-all">
+<div class="w-14 h-14 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-3xl">diversity_1</span>
+</div>
+<h3 class="text-2xl font-bold mb-4">1. Match</h3>
+<p class="text-on-surface-variant leading-relaxed">Find a certified plant sitter in your neighborhood who speaks your plant's language.</p>
+</div>
+<div class="bg-surface p-10 rounded-lg shadow-[0px_20px_40px_rgba(27,29,14,0.04)] hover:transform hover:-translate-y-2 transition-all md:mt-8">
+<div class="w-14 h-14 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">potted_plant</span>
+</div>
+<h3 class="text-2xl font-bold mb-4">2. Sit</h3>
+<p class="text-on-surface-variant leading-relaxed">Choose between a drop-off at their botanical sanctuary or a home visit for maximum comfort.</p>
+</div>
+<div class="bg-surface p-10 rounded-lg shadow-[0px_20px_40px_rgba(27,29,14,0.04)] hover:transform hover:-translate-y-2 transition-all md:mt-16">
+<div class="w-14 h-14 bg-tertiary-container text-on-tertiary-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-3xl">eco</span>
+</div>
+<h3 class="text-2xl font-bold mb-4">3. Grow</h3>
+<p class="text-on-surface-variant leading-relaxed">Your plants stay healthy, and you contribute to our local green network of sustainability.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Green Impact Section -->
+<section class="py-24 px-6 relative overflow-hidden" id="impact">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2 order-2 md:order-1">
+<div class="relative rounded-lg overflow-hidden h-[500px]">
+<img alt="Lungs of the city" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnC7zs_w_IWRDtk4dLVs_Vm4_lDyo0097Kgo7U2-Ivq4gCNBKFn8D6dzeg359PYu-OWrTGnjHgtQBZqQE5HNZ5Lr8Ht9ZH9DEGAecis8gBQO6p0ksYEME4BgUHFo0RVYuSg6zXP4y9AQZG59pW3Tit5HdDj5gghz2Knc2QhUp-xAzsWK3oU9o-wrn5aSs761EZFRWo-iBlUtNL0eEY7LOMYRYPHOgEcIH2B2cnmTpl9XaP0KnsO_TE8o_I-RQzRxT1coOMX2PaLs-I"/>
+<div class="absolute inset-0 bg-primary/20"></div>
+</div>
+</div>
+<div class="w-full md:w-1/2 order-1 md:order-2">
+<h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">Preserving our <span class="text-primary italic">green lungs</span>.</h2>
+<p class="text-lg text-on-surface-variant mb-10 leading-relaxed">
+                        Every year, millions of indoor plants end up as waste due to simple care gaps during travel. We're turning that tide. By connecting plant lovers, we keep the green lungs of our apartments breathing.
+                    </p>
+<div class="bg-surface-container-high p-8 rounded-lg border-l-4 border-primary">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-4xl">air</span>
+<div>
+<p class="text-primary font-bold text-2xl mb-1">Impact Insight</p>
+<p class="text-on-surface-variant font-medium">Keeping one houseplant alive for a year absorbs significant CO2 and improves mental health for the entire building.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Us Section -->
+<section class="py-24 bg-surface px-6" id="about-us">
+<div class="mt-12">
+  <h3 class="text-2xl font-bold text-primary mb-6">Supporting Sustainable Development Goals</h3>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+    
+    <!-- SDG 11 -->
+    <div class="bg-surface-container-high p-4 rounded-lg text-center sdg-card">
+      <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-11.jpg" alt="SDG 11" class="w-20 mx-auto mb-3 rounded"/>
+      <p class="font-semibold text-sm">SDG 11</p>
+      <p class="text-xs text-on-surface-variant">Sustainable Cities & Communities</p>
+    </div>
+
+    <!-- SDG 12 -->
+    <div class="bg-surface-container-high p-4 rounded-lg text-center sdg-card">
+      <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-12.jpg" alt="SDG 12" class="w-20 mx-auto mb-3 rounded"/>
+      <p class="font-semibold text-sm">SDG 12</p>
+      <p class="text-xs text-on-surface-variant">Responsible Consumption</p>
+    </div>
+
+    <!-- SDG 13 -->
+    <div class="bg-surface-container-high p-4 rounded-lg text-center sdg-card">
+      <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-13.jpg" alt="SDG 13" class="w-20 mx-auto mb-3 rounded"/>
+      <p class="font-semibold text-sm">SDG 13</p>
+      <p class="text-xs text-on-surface-variant">Climate Action</p>
+    </div>
+
+  </div>
+
+  <p class="mt-6 text-on-surface-variant text-sm leading-relaxed">
+    Plantastik contributes to global sustainability by promoting plant care, reducing plant waste, and strengthening eco-friendly communities. Through shared responsibility and awareness, we help build greener and more resilient urban spaces.
+  </p>
+</div>
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-start">
+<div>
+<h2 class="text-3xl font-bold mb-6 text-on-surface border-b border-outline-variant/30 pb-4">Our Roots</h2>
+<p class="text-on-surface-variant leading-relaxed text-lg">
+                        Plantastik grew out of a small balcony garden in a crowded city center. We realized that the biggest barrier to urban gardening wasn't space—it was time and support. We started as a neighborhood WhatsApp group and grew into a specialized network of trusted carers.
+                    </p>
+</div>
+<div>
+<h2 class="text-3xl font-bold mb-6 text-on-surface border-b border-outline-variant/30 pb-4">The Goal</h2>
+<p class="text-on-surface-variant leading-relaxed text-lg">
+                        Our mission is to make urban gardening accessible to everyone. Whether you have a single cactus or a tropical jungle, you shouldn't have to choose between a vacation and your plant's life. We're building the infrastructure for a greener urban future.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Social Proof: Testimonial -->
+<section class="py-24 bg-primary-container px-6 rounded-t-xl">
+<div class="max-w-4xl mx-auto text-center">
+<div class="flex justify-center mb-8 text-[#aef67b]">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+</div>
+<p class="text-2xl md:text-3xl font-headline text-on-primary italic mb-10 leading-relaxed">
+                    "I was devastated thinking my 5-year-old Monstera wouldn't survive my month-long research trip. Through Plantastik, I found Sarah, who didn't just water it—she sent me weekly growth updates. It's actually bigger now than when I left!"
+                </p>
+<div class="flex items-center justify-center gap-4">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-on-primary/20">
+<img alt="Sarah" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzvrjJHEEHfraKsdWpk6T2tXng0O7bDMqqzME3ZVk2IlfN90HJHHz8hB2WMYXNbXrXOvpIK5z9sSsBTyuh6bdIWuJGGNAXBvsJDtbogQ535GOwOXC6UIC9JnawdlcA1OGn074UQfKVM5WQvCipzKYDlvjmNz0coyDSLNzN-uykcBX6XMz2mYS33RYPuerWNI0B0HW5Is1rb4CdNR6SoPXBy6EESFu28Fkeb5edcC_0mhyWWfkYIUItp2voPaIvbO-qFYtNh_UhBqY4"/>
+</div>
+<div class="text-left">
+<p class="font-bold text-on-primary">Elena Rodriguez</p>
+<p class="text-on-primary-container text-sm">Plant Owner &amp; Architect</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto rounded-t-[2rem] bg-[#f5f5dc] dark:bg-stone-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-16 w-full max-w-7xl mx-auto">
+<div class="mb-8 md:mb-0">
+<div class="text-xl font-serif text-[#154212] mb-4">Plantastik</div>
+<p class="text-[#1b1d0e]/60 dark:text-stone-500 font-['Be_Vietnam_Pro'] label-md max-w-xs">
+                    © 2024 Plantastik. Cultivating community, one leaf at a time.
+                </p>
+</div>
+<div class="grid grid-cols-2 md:flex gap-x-12 gap-y-4">
+<a class="text-[#1b1d0e]/60 dark:text-stone-500 hover:text-[#154212] transition-all font-medium" href="#">Privacy Policy</a>
+<a class="text-[#1b1d0e]/60 dark:text-stone-500 hover:text-[#154212] transition-all font-medium" href="#">Terms of Service</a>
+<a class="text-[#1b1d0e]/60 dark:text-stone-500 hover:text-[#154212] transition-all font-medium" href="#">Cookie Settings</a>
+<a class="text-[#1b1d0e]/60 dark:text-stone-500 hover:text-[#154212] transition-all font-medium" href="#">Sustainability Report</a>
+</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  const canvas = document.getElementById('trail-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Leaf SVG paths (simplified, drawn via canvas)
+  // We'll draw small organic leaf shapes and tiny dots
+  const particles = [];
+  let lastX = null, lastY = null;
+  let frameId;
+
+  // Palette from the brand
+  const colors = [
+    'rgba(21,66,18,',    // primary #154212
+    'rgba(50,107,0,',    // secondary #326b00
+    'rgba(45,90,39,',    // primary-container #2d5a27
+    'rgba(174,246,123,', // secondary-container #aef67b
+    'rgba(161,212,148,', // primary-fixed-dim #a1d494
+  ];
+
+  function drawLeaf(ctx, x, y, size, rotation, color, opacity) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    // Simple teardrop leaf shape
+    ctx.moveTo(0, -size);
+    ctx.bezierCurveTo(size * 0.6, -size * 0.6, size * 0.6, size * 0.2, 0, size * 0.4);
+    ctx.bezierCurveTo(-size * 0.6, size * 0.2, -size * 0.6, -size * 0.6, 0, -size);
+    ctx.fill();
+    // Midrib
+    ctx.strokeStyle = color.replace('rgba(', 'rgba(').replace(/,[\d.]+\)$/, ',0.35)');
+    ctx.lineWidth = size * 0.12;
+    ctx.beginPath();
+    ctx.moveTo(0, -size * 0.85);
+    ctx.lineTo(0, size * 0.3);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawDot(ctx, x, y, r, color, opacity) {
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function spawnParticle(x, y) {
+    const isLeaf = Math.random() > 0.38;
+    const colorBase = colors[Math.floor(Math.random() * colors.length)];
+    particles.push({
+      x,
+      y,
+      type: isLeaf ? 'leaf' : 'dot',
+      size: isLeaf ? (4 + Math.random() * 5) : (1.5 + Math.random() * 2),
+      rotation: Math.random() * Math.PI * 2,
+      rotationSpeed: (Math.random() - 0.5) * 0.06,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: -(0.4 + Math.random() * 0.7),
+      opacity: 0.65,
+      decay: 0.018 + Math.random() * 0.012,
+      color: colorBase,
+    });
+  }
+
+  let throttle = 0;
+  document.addEventListener('mousemove', (e) => {
+    const x = e.clientX;
+    const y = e.clientY;
+
+    throttle++;
+    if (throttle % 3 !== 0) return; // spawn every 3rd move event
+
+    const dist = lastX !== null ? Math.hypot(x - lastX, y - lastY) : 0;
+    if (dist > 6 || lastX === null) {
+      spawnParticle(x, y);
+    }
+    lastX = x;
+    lastY = y;
+  });
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rotation += p.rotationSpeed;
+      p.opacity -= p.decay;
+
+      if (p.opacity <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+
+      const col = p.color + p.opacity.toFixed(2) + ')';
+      if (p.type === 'leaf') {
+        drawLeaf(ctx, p.x, p.y, p.size, p.rotation, col, p.opacity);
+      } else {
+        drawDot(ctx, p.x, p.y, p.size, col, p.opacity);
+      }
+    }
+
+    frameId = requestAnimationFrame(animate);
+  }
+
+  animate();
+})();
+</script>
+</body></html>

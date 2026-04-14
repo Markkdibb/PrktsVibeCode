@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Be_Vietnam_Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#1b1d0e",
+                    "tertiary-fixed-dim": "#ffb68d",
+                    "outline-variant": "#c2c9bb",
+                    "surface-dim": "#dbdcc3",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f2f2d9",
+                    "on-tertiary-container": "#ffb184",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#a1d494",
+                    "inverse-primary": "#a1d494",
+                    "error": "#ba1a1a",
+                    "surface": "#fbfbe2",
+                    "secondary-fixed-dim": "#93d962",
+                    "primary": "#154212",
+                    "on-surface": "#1b1d0e",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#aef67b",
+                    "inverse-surface": "#303221",
+                    "background": "#fbfbe2",
+                    "tertiary": "#612900",
+                    "surface-container-highest": "#e4e4cc",
+                    "on-tertiary-fixed-variant": "#763400",
+                    "surface-variant": "#e4e4cc",
+                    "on-secondary-fixed-variant": "#245100",
+                    "surface-container": "#efefd7",
+                    "on-surface-variant": "#42493e",
+                    "on-primary-container": "#9dd090",
+                    "surface-container-high": "#eaead1",
+                    "primary-container": "#2d5a27",
+                    "outline": "#72796e",
+                    "on-tertiary-fixed": "#321200",
+                    "tertiary-fixed": "#ffdbc9",
+                    "surface-bright": "#fbfbe2",
+                    "secondary": "#326b00",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#0b2000",
+                    "on-primary-fixed-variant": "#23501e",
+                    "surface-tint": "#3b6934",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#357200",
+                    "tertiary-container": "#843b00",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#aef67b",
+                    "primary-fixed": "#bcf0ae",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f5f5dc",
+                    "on-primary-fixed": "#002201"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Noto Serif"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Be Vietnam Pro"]
+            }
+          },
+        },
+      }
+    </script>
+    
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        h1, h2, h3 { font-family: 'Noto Serif', serif; }
+        .glass-nav { backdrop-filter: blur(20px); }
+    </style>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+    <canvas id="trail-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;"></canvas>
+<!-- TopAppBar -->
+<!-- ✅ Smooth Scroll -->
+<style>
+html {
+    scroll-behavior: smooth;
+}
+</style>
+
+<!-- ✅ NAVBAR -->
+<header class="fixed top-0 w-full z-50 bg-[#fbfbe2]/80 backdrop-blur-xl shadow-[0px_20px_40px_rgba(27,29,14,0.06)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+    
+    <div class="text-2xl font-bold tracking-tight text-[#154212]">Plantastik</div>
+
+    <nav class="hidden md:flex items-center space-x-8">
+        <a href="index.html#how-it-works" class="text-[#1b1d0e]/70 hover:text-[#154212] transition-colors font-medium">
+            How it Works
+        </a>
+        <a href="index.html#about" class="text-[#1b1d0e]/70 hover:text-[#154212] transition-colors font-medium">
+            About Us
+        </a>
+        <a href="index.html#impact" class="text-[#1b1d0e]/70 hover:text-[#154212] transition-colors font-medium">
+            Community Impact
+        </a>
+    </nav>
+
+    <button onclick="window.location.href='register.html'" 
+    class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-medium hover:scale-105 transition-transform shadow-lg">
+        Join the Garden
+    </button>
+
+</div>
+</header>
+<main class="flex-grow pt-24 pb-12 px-4 md:px-8 max-w-[1600px] mx-auto w-full flex flex-col gap-6">
+<!-- Filters Section -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface-container-low p-6 rounded-lg">
+<div class="flex flex-wrap items-center gap-3">
+<div class="relative group">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-highest rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[1.2rem]">distance</span>
+<span class="font-medium text-sm">Distance</span>
+<span class="material-symbols-outlined text-[1rem]">expand_more</span>
+</button>
+</div>
+<div class="relative group">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-highest rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[1.2rem]">potted_plant</span>
+<span class="font-medium text-sm">Plant Type Expertise</span>
+<span class="material-symbols-outlined text-[1rem]">expand_more</span>
+</button>
+</div>
+<div class="relative group">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-highest rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[1.2rem]">payments</span>
+<span class="font-medium text-sm">Price Range</span>
+<span class="material-symbols-outlined text-[1rem]">expand_more</span>
+</button>
+</div>
+</div>
+<div class="relative w-full md:w-80">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-2.5 bg-surface-container-highest border-none rounded-full focus:ring-2 focus:ring-primary text-on-surface placeholder:text-outline/60" placeholder="Search by neighborhood..." type="text"/>
+</div>
+</section>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 h-[calc(100vh-280px)] min-h-[600px]">
+<!-- Left Side: Sitter List -->
+<div class="lg:col-span-5 overflow-y-auto pr-2 custom-scrollbar flex flex-col gap-4">
+<h2 class="text-2xl font-bold text-primary px-2 mb-2">Available Sitters Near You</h2>
+<!-- Sitter Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex gap-5 hover:bg-surface-container-low transition-all duration-300 group cursor-pointer relative overflow-hidden">
+<img alt="Sarah Jensen" class="w-24 h-24 rounded-lg object-cover" data-alt="close-up portrait of a smiling young woman with gardening gloves holding a small succulent in a sunny backyard garden" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2-S-MVkv5hJWaKC-CK1KUidWXvVKrA_3W8S6yqKDw_9HxNCKPkK-zW-q9sgvKcAF_NCfdbuc5pzz1nmBMtXN282_mR8y7eMc3gLP7FfaLjgo9N85li8ZOB0DfzFUMDihbcDIscSlORzpcoHLFmunNfaZ5lgzjHvzmKBsINvKUNoRGtsrLWBEkmjqDLEJP5XiudjxuMQTnHJWjYY0YnYn189ozkstAgkUFDCCCntKuOPgLozRCSew_K8biVb9IYGvDGvXxUiW66CAz"/>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">Sarah Jensen</h3>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[1.1rem]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.9</span>
+</div>
+</div>
+<p class="text-sm text-outline font-medium mb-2">0.8 miles away • Greenpoint</p>
+<p class="text-sm text-on-surface-variant line-clamp-2">Succulent specialist &amp; urban gardener. I have a collection of 50+ rare plants and understand hydration schedules perfectly.</p>
+</div>
+<div class="flex gap-2 mt-3">
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary text-xs font-semibold rounded-full">Desert Plants</span>
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary text-xs font-semibold rounded-full">Ferns</span>
+</div>
+</div>
+</div>
+<!-- Sitter Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex gap-5 hover:bg-surface-container-low transition-all duration-300 group cursor-pointer">
+<img alt="Marcus Chen" class="w-24 h-24 rounded-lg object-cover" data-alt="middle-aged man with glasses smiling in a sun-drenched greenhouse surrounded by lush tropical monstera leaves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW66J4MBBIDi-RcglJuRUmlIvduHwBx7W7OVULZwmBEoPTpE15d5YgBDTZQvMQ8BBCHogscdfFfAAVUO05VlFt2B3AHGv8lwmUB7HY2KLHVlF6QbUoE63cbBx9tyLBG5XE8yVAuxm6ibpgGn_RJLEp88W1G_9sFZR49utkZLhiZXeeZ7HIsbCNpxy3vE2wzadQ05DkBxN6tSU_rJDTbRRSDMPz3UAQxMeYNwnat3hYn1o85Es33waTaAewXVklLnb0AvZy4IeSPNhi"/>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">Marcus Chen</h3>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[1.1rem]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">5.0</span>
+</div>
+</div>
+<p class="text-sm text-outline font-medium mb-2">1.2 miles away • Williamsburg</p>
+<p class="text-sm text-on-surface-variant line-clamp-2">Arborist with 10 years experience. Specialized in large indoor trees, monsteras, and fiddle leaf figs.</p>
+</div>
+<div class="flex gap-2 mt-3">
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary text-xs font-semibold rounded-full">Trees</span>
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary text-xs font-semibold rounded-full">Tropicals</span>
+</div>
+</div>
+</div>
+<!-- Sitter Card 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex gap-5 hover:bg-surface-container-low transition-all duration-300 group cursor-pointer">
+<img alt="Elena Rodriguez" class="w-24 h-24 rounded-lg object-cover" data-alt="cheerful woman with braided hair holding a watering can in a rooftop garden during golden hour sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS7BcLH3vOh7tbCypEZHzveKNlDUS12B-92BsaEgGJEZJl4o2BCyDgvuEOBmLBqkmeLxmGIs0gihB-1yzELNDHzPrVZmHHUJACIjbX-FnN2o-TelPIH5NHAzQ_O2TQhH-y8jHcjxVL7iEpGhcwtRdklWXXRIgq0RL_nNPysNvCr28Db2q1qIKskmywjuQw4eX0oTAFNx8r8YLkJ_dwwWW4f_GZw-REPnCnZS2Wqx8WflohUwmVNSItSR9ekdO-NAge6Pz5cUzD10xK"/>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">Elena Rodriguez</h3>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[1.1rem]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.7</span>
+</div>
+</div>
+<p class="text-sm text-outline font-medium mb-2">2.4 miles away • Bushwick</p>
+<p class="text-sm text-on-surface-variant line-clamp-2">Rooftop vegetable garden expert. I can help with your herbs, tomatoes, and organic pest control.</p>
+</div>
+<div class="flex gap-2 mt-3">
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary text-xs font-semibold rounded-full">Edibles</span>
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary text-xs font-semibold rounded-full">Herbs</span>
+</div>
+</div>
+</div>
+<!-- Sitter Card 4 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex gap-5 hover:bg-surface-container-low transition-all duration-300 group cursor-pointer">
+<img alt="Oliver Thorne" class="w-24 h-24 rounded-lg object-cover" data-alt="professional young man standing in an urban apartment filled with hanging plants and natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACFINXh0xkS8ym-SfnmHWRITJgWZIzCQNPSHsgJUwEDnt62gTWBakza_XSbN2mcy1JjOHQpYurc_NlCU5W7H6syRFNXDnJoRhi_fvHmwyJD6t1sWj6vCNlIEluqht3qu2kDI8m6gCFebxOQoJjP1WRncf2Q5WHmBqWlX6kxZ9GKPM8W2QqZL7Brn1LH1itTcg_IPnI4CDTrmHCQIOE8FeefZrxZ1vPE5BNc7VPUeuOMkB1k8oiA649Ul6ncRnaNEhV60FH_ebPaaD4"/>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">Oliver Thorne</h3>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[1.1rem]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.8</span>
+</div>
+</div>
+<p class="text-sm text-outline font-medium mb-2">3.1 miles away • Ridgewood</p>
+<p class="text-sm text-on-surface-variant line-clamp-2">Calathea and humidity-loving plant expert. I keep a strict logging system for all my plant clients.</p>
+</div>
+<div class="flex gap-2 mt-3">
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary text-xs font-semibold rounded-full">Orchids</span>
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary text-xs font-semibold rounded-full">High Humidity</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Leaflet Map -->
+<div class="lg:col-span-7 relative h-full rounded-lg overflow-hidden shadow-lg">
+    <div id="map" class="w-full h-full"></div>
+</div>
+
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto rounded-t-[2rem] bg-[#f5f5dc] dark:bg-stone-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-16 w-full max-w-7xl mx-auto">
+<div class="mb-8 md:mb-0">
+<span class="text-xl font-serif text-[#154212]">Plantastik</span>
+<p class="font-['Be_Vietnam_Pro'] label-md text-on-surface-variant mt-2 max-w-xs">© 2024 Plantastik. Cultivating community, one leaf at a time.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 md:gap-12">
+<a class="text-[#1b1d0e]/60 dark:text-stone-500 hover:text-[#154212] dark:hover:text-[#aef67b] transition-all font-medium" href="#">Privacy Policy</a>
+<a class="text-[#1b1d0e]/60 dark:text-stone-500 hover:text-[#154212] dark:hover:text-[#aef67b] transition-all font-medium" href="#">Terms of Service</a>
+<a class="text-[#1b1d0e]/60 dark:text-stone-500 hover:text-[#154212] dark:hover:text-[#aef67b] transition-all font-medium" href="#">Cookie Settings</a>
+<a class="text-[#1b1d0e]/60 dark:text-stone-500 hover:text-[#154212] dark:hover:text-[#aef67b] transition-all font-medium" href="#">Sustainability Report</a>
+</div>
+</div>
+</footer>
+<style>
+        /* Custom scrollbar for the sitter list */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c2c9bb;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a1d494;
+        }
+    </style>
+
+    <script>
+    // Initialize map (example: Bukidnon / Philippines area)
+    const map = L.map('map').setView([8.0515, 125.0936], 13);
+
+    // Load map tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Custom icon (leaf style)
+    const leafIcon = L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/2909/2909762.png',
+        iconSize: [40, 40],
+        iconAnchor: [20, 40]
+    });
+
+    // Sample markers (you can change coordinates)
+    L.marker([8.052, 125.094], { icon: leafIcon })
+        .addTo(map)
+        .bindPopup("<b>Sarah Jensen</b><br>0.8 miles away");
+
+    L.marker([8.048, 125.090], { icon: leafIcon })
+        .addTo(map)
+        .bindPopup("<b>Marcus Chen</b><br>1.2 miles away");
+
+    L.marker([8.045, 125.095], { icon: leafIcon })
+        .addTo(map)
+        .bindPopup("<b>Elena Rodriguez</b><br>2.4 miles away");
+</script>
+<script>
+(function () {
+  const canvas = document.getElementById('trail-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const particles = [];
+  let lastX = null, lastY = null;
+  let frameId;
+
+  const colors = [
+    'rgba(21,66,18,',
+    'rgba(50,107,0,',
+    'rgba(45,90,39,',
+    'rgba(174,246,123,',
+    'rgba(161,212,148,',
+  ];
+
+  const MAX_PARTICLES = 120;
+
+  function drawLeaf(ctx, x, y, size, rotation, color, opacity) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, -size);
+    ctx.bezierCurveTo(size * 0.6, -size * 0.6, size * 0.6, size * 0.2, 0, size * 0.4);
+    ctx.bezierCurveTo(-size * 0.6, size * 0.2, -size * 0.6, -size * 0.6, 0, -size);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function spawnParticle(x, y) {
+    if (particles.length > MAX_PARTICLES) return;
+
+    particles.push({
+      x,
+      y,
+      size: 4 + Math.random() * 5,
+      rotation: Math.random() * Math.PI * 2,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: -(0.4 + Math.random() * 0.7),
+      opacity: 0.65,
+      decay: 0.02,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    const x = e.clientX;
+    const y = e.clientY;
+
+    const dist = lastX !== null ? Math.hypot(x - lastX, y - lastY) : 0;
+    if (dist > 6 || lastX === null) {
+      spawnParticle(x, y);
+    }
+
+    lastX = x;
+    lastY = y;
+  });
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.opacity -= p.decay;
+
+      if (p.opacity <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+
+      const col = p.color + p.opacity + ')';
+      drawLeaf(ctx, p.x, p.y, p.size, p.rotation, col, p.opacity);
+    }
+
+    frameId = requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  window.addEventListener('beforeunload', () => {
+    cancelAnimationFrame(frameId);
+  });
+})();
+</script>
+</body></html>
